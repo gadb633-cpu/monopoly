@@ -1,7 +1,7 @@
 from display.shaw_menus import shaw_info_player,shaw_location
 from inputs.inputs import  get_str
 import random
-from game.validation import location,check_move_start,check_type,check_available,check_balance,check_owner
+from game.validation import location,check_move_start,check_type,check_available,check_balance,check_owner,check_in_prison,check_is_prison
 
 def play_turn(correct_player,board,players):
     shaw_info_player(correct_player)
@@ -12,6 +12,12 @@ def play_turn(correct_player,board,players):
     if check_move_start(correct_location,correct_player["location"]):
         correct_player["balance"] +=200
     correct_player["location"] = correct_location   
+    if check_in_prison(correct_player):
+        print("you in a prison!!!")
+        correct_player["prison"] = False
+        return True
+    if check_is_prison(correct_player,board) == False:
+        return True
     type_location = check_type(correct_player,board)
     if type_location !=False:
         if len(board[correct_location]) ==2:

@@ -5,7 +5,14 @@ def check_type(correct_player,board):
     else:
         return board[correct_player["location"]]["type"]
     
-
+def check_is_prison(correct_player,board):
+    if board[correct_player["location"]]["type"] == "prison":
+        correct_player["prison"] = True
+        return False
+    return True
+def check_in_prison(correct_player):
+    return correct_player["prison"]
+        
 def check_move_start(new_location,location):
     if new_location == 0 or new_location <location:
         return True
