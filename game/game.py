@@ -6,19 +6,15 @@ from display.shaw_menus import shaw_balances,shaw_winner
 def start_game(board):
     players = []
     add_players(players)
-    i=0
     while True:
         if len(players) == 1:
             shaw_winner(players)
             break
-        correct_player = players[i]
-        if play_turn(correct_player,board,players) == False:
-            players.pop(i)
+        if play_turn(players[0],board,players) == False:
+            players.pop(0)
             print("player out!!!")
             continue
         else:
-            if (len(players)-1) == i:
-                i = 0
-            else:
-                i+=1
+            p = players.pop(0)
+            players.append(p)
         shaw_balances(players)
