@@ -7,7 +7,7 @@ def play_turn(correct_player,board,players):
     shaw_info_player(correct_player)
     get_str("Press Enter to roll")
     steps = rolling_dice()
-    correct_location = location(board,correct_player,steps)
+    correct_location = (location(board,correct_player,steps) -1)
     shaw_location(steps,correct_location,board)
     if check_move_start(correct_location,correct_player["location"]):
         correct_player["balance"] +=200
@@ -26,16 +26,7 @@ def play_turn(correct_player,board,players):
             print("you cant to pay!!")
             return True
         else:
-            while True:
-                answer = get_str("you wont to pay? [y,n]").lower()
-                match answer:
-                    case "y":
-                        pay_property(correct_player,board)
-                        return True
-                    case "n":
-                        return True
-                    case _:
-                        print("only y or n !!")
+            return pay_property(correct_player,board)
     if check_owner(correct_player,board) == False:
         print("it's your!!") 
         return True
@@ -49,16 +40,27 @@ def rolling_dice():
     num2 = random.randint(1,6)
     return num1+num2
     
-
 def payment(correct_player,board,players):
     for p in players:
         if board[correct_player["location"]]["owner"] == p["name"]:
             p["balance"] += board[correct_player["location"]]["rent"]
-    correct_player["balance"]  -= board[correct_player["location"]]["rent"]      
-
+            print(f"{correct_player["name"]} paid {p["name"]} {board[correct_player["location"]]["rent"]} NIS in rent.")
+    correct_player["balance"]  -= board[correct_player["location"]]["rent"]
+    
 def pay_property(correct_player,board):
-    board[correct_player["location"]]["owner"] = correct_player["name"]
-    correct_player["balance"] -=board[correct_player["location"]]["price"]
+    while True:
+        answer = get_str("you wont to pay? [y,n]").lower()
+        match answer:
+            case "y":
+                board[correct_player["location"]]["owner"] = correct_player["name"]
+                correct_player["balance"] -=board[correct_player["location"]]["price"]
+                print(f"{correct_player["name"]} bought {board[correct_player["location"]]["name"]}.")
+                return True
+            case "n":
+                return True
+            case _:
+                print("only y or n !!")
+    
 
 def pay_tax(correct_player,board):
     correct_player["balance"] -= (board[correct_player["location"]]["amount"])
